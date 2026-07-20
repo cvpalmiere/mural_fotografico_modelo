@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block titulo %}Dashboard | Mariana da Costa{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">{% endblock %}
+
+{% block conteudo %}
+<nav class="admin-nav">
+    <div class="logo">Mariana da Costa</div>
+    <a href="{{ url_for('auth.logout') }}" class="btn-sair">Sair</a>
+</nav>
+
+<main class="admin-main">
+    <div class="topo-dashboard">
+        <a href="{{ url_for('admin.criar_mural') }}" class="btn-novo">+ Novo Mural</a>
+        <div class="abas-dashboard">
+            <button class="aba-btn ativa" data-aba="mural" onclick="trocarAba('mural')">Mural</button>
+            <button class="aba-btn" data-aba="dados" onclick="trocarAba('dados')">Dados</button>
+        </div>
+    </div>
+
+    <div class="dashboard-grid" id="aba-conteudo-mural">
+        {% for mural in murais %}
+        <div class="card-mural">
+            <div class="card-capa">
+                {% if mural.foto_capa %}
+                <img src="{{ url_for('uploads', caminho=mural.foto_capa) }}" alt="Capa">
+                {% else %}
+                <span class="sem-foto">
+                    <i data-lucide="image" style="width: 28px; height: 28px;"></i>
+                    Sem capa
+                </span>
+                {% endif %}
+            </div>
+            <div class="card-info">
+                <h3>{{ mural.nome_noivos }}</h3>
+                <span class="tipo">{{ mural.tipo }}</span>
+                <br>
+                <span class="status {% if mural.is_publicado() %}status-publicado{% else %}status-rascunho{% endif %}">
+                    {{ mural.status }}
+                </span>
+            </div>
+            <div class="card-acoes">
+                <a href="{{ url_for('admin.editar_mural', token=mural.token) }}">Editar</a>
+                <button class="perigo" onclick="excluirMural('{{ mural.token }}')">Excluir</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <table class="tabela-dados" id="aba-conteudo-dados" style="display:none;">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Data</th>
+            <th>Tipo</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for mural in murais %}
+        <tr>
+            <td>{{ mural.nome_noivos }}</td>
+            <td>{{ mural.data_evento.strftime('%d/%m/%Y') if mural.data_evento else '—' }}</td>
+            <td>{{ mural.tipo }}</td>
+            <td>{{ mural.status }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function trocarAba(aba) {
+    document.querySelectorAll('.aba-btn').forEach(b => b.classList.toggle('ativa', b.dataset.aba === aba));
+    document.getElementById('aba-conteudo-mural').style.display = aba === 'mural' ? 'grid' : 'none';
+    document.getElementById('aba-conteudo-dados').style.display = aba === 'dados' ? 'table' : 'none';
+}
+function alternarSenha(botao) {
+    const span = botao.previousElementSibling;
+    if (span.textContent === '••••••••') { span.textContent = span.dataset.senha; botao.textContent = 'ocultar'; }
+    else { span.textContent = '••••••••'; botao.textContent = 'ver'; }
+}
+function excluirMural(token) {
+    const senha = prompt('Digite sua senha para confirmar a exclusao:');
+    if (!senha) return;
+    window.fetchComCsrf('/admin/mural/'+token+'/excluir', {
+        method: 'DELETE', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({senha: senha})
+    }).then(r => r.json()).then(data => { if (data.ok) location.reload(); else alert(data.erro || 'Erro ao excluir'); });
+}
+</script>
+{% endblock %}

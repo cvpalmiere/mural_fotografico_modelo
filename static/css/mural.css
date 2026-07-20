@@ -1,0 +1,201 @@
+.senha-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at top, #f0ebe3 0%, transparent 55%),
+                radial-gradient(ellipse at bottom, #d9cab3 0%, transparent 60%);
+}
+.senha-card {
+    background: rgba(250,247,242,0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(157,118,81,0.12);
+    box-shadow: 0 20px 60px -30px rgba(45,38,32,0.12);
+    padding: 56px 44px;
+    text-align: center;
+    max-width: 420px;
+    width: 90%;
+}
+.senha-card .label {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(109,59,7,0.35);
+    margin-bottom: 28px;
+}
+.senha-card .nome-mural {
+    font-family: var(--font-display);
+    font-size: 24px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    color: var(--mocha-dark);
+    font-weight: 500;
+}
+.senha-card .amp {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 28px;
+    text-transform: none;
+    color: var(--mocha-med);
+    margin: 0 2px;
+}
+.senha-card .subtle {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--mocha-med);
+    font-weight: 400;
+}
+.senha-card input {
+    margin-top: 36px;
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(109,59,7,0.2);
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 15px;
+    letter-spacing: 0.15em;
+    color: var(--mocha-dark);
+    outline: none;
+    transition: border-color 0.3s;
+    font-family: var(--font-sans);
+}
+.senha-card input:focus { border-color: var(--mocha-med); }
+.senha-card input::placeholder { color: rgba(109,59,7,0.2); }
+.senha-card .btn {
+    margin-top: 28px;
+    width: 100%;
+    padding: 15px;
+    background: var(--mocha-dark);
+    color: var(--bg);
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.senha-card .btn:hover { background: var(--mocha-ink); }
+.senha-card .flash-erro {
+    background: rgba(139,43,31,0.06);
+    border: 1px solid rgba(139,43,31,0.15);
+    color: #8b2b1f;
+    padding: 10px;
+    margin-bottom: 16px;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+.galeria-page { background: #f7f3ee; }
+.galeria-header {
+    text-align: center;
+    padding: 72px 24px 48px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+.galeria-header .badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border: 1px solid rgba(109,59,7,0.1);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mocha-med);
+    margin-bottom: 28px;
+}
+.galeria-header .nome-mural {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 5vw, 44px);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: var(--mocha-dark);
+    font-weight: 500;
+}
+.galeria-header .amp {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(32px, 5.5vw, 48px);
+    text-transform: none;
+    color: var(--mocha-med);
+    margin: 0 4px;
+}
+.galeria-header .subtle {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--mocha-med);
+    font-weight: 400;
+}
+.galeria-header .linha {
+    width: 40px;
+    height: 1px;
+    background: var(--mocha-med);
+    margin: 24px auto 0;
+    opacity: 0.3;
+}
+.download-wrapper { text-align: center; margin-top: 40px; }
+.btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 36px;
+    background: var(--mocha-dark);
+    color: var(--bg);
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+.btn-download:hover { background: var(--mocha-ink); }
+.grid-container { max-width: 1100px; margin: 0 auto; padding: 0 16px 100px; }
+.grid-fotos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+}
+.grid-item {
+    flex: 0 0 auto;
+    width: 200px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: rgba(157,118,81,0.04);
+    transition: transform 0.5s var(--ease-out);
+}
+.grid-item:hover { transform: scale(1.02); }
+.grid-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mural-footer { text-align: center; padding: 60px 24px; background: var(--bg); }
+.mural-footer .linha {
+    width: 30px;
+    height: 1px;
+    background: var(--mocha-med);
+    margin: 0 auto 14px;
+    opacity: 0.3;
+}
+.mural-footer p { font-size: 11px; letter-spacing: 0.15em; color: var(--mocha-med); }
+@media (max-width: 600px) {
+    .senha-card { padding: 40px 24px; }
+    .senha-card .nome-mural { font-size: 20px; }
+    .senha-card .amp { font-size: 24px; }
+    .galeria-header { padding: 48px 20px 36px; }
+    .grid-item { width: 120px; }
+}
+/* Tela de "preparando ZIP" (upload em massa, download assincrono) */
+.loader-zip {
+    width: 32px; height: 32px; margin: 24px auto 0;
+    border: 3px solid rgba(157,118,81,0.2);
+    border-top-color: var(--mocha-medio);
+    border-radius: 50%;
+    animation: girar 0.9s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }

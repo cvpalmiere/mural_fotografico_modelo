@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titulo %}Preparando seu download - {{ mural.nome_noivos }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/mural.css') }}">{% endblock %}
+
+{% block conteudo %}
+<div class="mural-page">
+    <div class="mural-central">
+        <h1>Preparando seu download</h1>
+        <p id="mensagem-status">Estamos compactando todas as fotos do seu evento. Isso pode levar alguns minutos, dependendo da quantidade de fotos - não feche esta página.</p>
+        <div class="loader-zip" aria-hidden="true"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const token = "{{ mural.token }}";
+
+function verificarStatus() {
+    fetch("/m/" + token + "/zip-status")
+        .then(r => r.json())
+        .then(d => {
+            if (d.status === "pronto") {
+                window.location.href = "/m/" + token + "/download/arquivo";
+            } else if (d.status === "erro") {
+                document.getElementById("mensagem-status").textContent =
+                    "Não conseguimos preparar o download. Fale com a Mariana da Costa.";
+            } else {
+                setTimeout(verificarStatus, 4000);
+            }
+        })
+        .catch(() => setTimeout(verificarStatus, 6000));
+}
+
+verificarStatus();
+</script>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block titulo %}Novo Mural | Mariana da Costa{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">{% endblock %}
+
+{% block conteudo %}
+<nav class="admin-nav">
+    <div class="logo">Mariana da Costa</div>
+    <a href="{{ url_for('auth.logout') }}" class="btn-sair">Sair</a>
+</nav>
+
+<main class="admin-main">
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-erro" style="max-width:600px;margin:0 auto 20px;">{{ messages[0] }}</div>
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" class="form-mural" id="form-mural">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="campo">
+            <label for="tipo">Tipo de ensaio</label>
+            <select id="tipo" name="tipo" onchange="atualizarFormulario()">
+                <option value="casamento">Casamento</option>
+                <option value="ensaio">Ensaio</option>
+                <option value="parto">Parto</option>
+                <option value="aniversario">Aniversario</option>
+            </select>
+        </div>
+        <div class="campo">
+            <label for="grid_tamanho">Quantidade de fotos no grid</label>
+            <select id="grid_tamanho" name="grid_tamanho">
+                <option value="8">8 fotos</option>
+                <option value="9">9 fotos</option>
+                <option value="10">10 fotos</option>
+                <option value="12">12 fotos</option>
+                <option value="15">15 fotos</option>
+                <option value="16">16 fotos</option>
+                <option value="18" selected>18 fotos</option>
+                <option value="20">20 fotos</option>
+            </select>
+        </div>
+        <div class="campo" id="campo-nome">
+            <label for="nome_noivos" id="label-nome">Nome dos noivos</label>
+            <input type="text" id="nome_noivos" name="nome_noivos" placeholder="Leticia & Alysson" required>
+        </div>
+        <div class="campo">
+            <label for="senha_casal" id="label-senha">Senha do casal</label>
+            <input type="password" id="senha_casal" name="senha_casal" placeholder="Minimo 6 letras, 2 numeros e 1 simbolo" required>
+            <span id="senha-forca" style="font-size:10px;color:var(--mocha-med);margin-top:4px;display:block;"></span>
+        </div>
+        <div class="campo">
+            <label for="data_evento">Data do ensaio</label>
+            <input type="date" id="data_evento" name="data_evento">
+        </div>
+        <div class="campo">
+            <label for="mensagem">Mensagem personalizada (opcional)</label>
+            <textarea id="mensagem" name="mensagem" rows="3" placeholder="Uma mensagem especial..."></textarea>
+        </div>
+        <div class="form-acoes">
+            <a href="{{ url_for('admin.dashboard') }}" class="btn-outline">Cancelar</a>
+            <button type="submit" class="btn-primario">Criar Mural</button>
+        </div>
+    </form>
+</main>
+
+<script>
+const textos = {
+    casamento: { nome: 'Nome dos noivos', placeholder: 'Leticia & Alysson', senha: 'Senha do casal' },
+    ensaio: { nome: 'Nome do cliente', placeholder: 'Nome do cliente', senha: 'Senha do ensaio' },
+    parto: { nome: 'Nome do bebe', placeholder: 'Nome do bebe', senha: 'Senha do bebe' },
+    aniversario: { nome: 'Nome do aniversariante', placeholder: 'Nome do aniversariante', senha: 'Senha do aniversariante' }
+};
+function atualizarFormulario() {
+    const tipo = document.getElementById('tipo').value;
+    document.getElementById('label-nome').textContent = textos[tipo].nome;
+    document.getElementById('nome_noivos').placeholder = textos[tipo].placeholder;
+    document.getElementById('label-senha').textContent = textos[tipo].senha;
+}
+
+const inputSenha = document.getElementById('senha_casal');
+const spanForca = document.getElementById('senha-forca');
+
+inputSenha.addEventListener('input', function() {
+    const val = this.value;
+    const letras = (val.match(/[a-zA-Z]/g) || []).length;
+    const numeros = (val.match(/\d/g) || []).length;
+    const simbolos = (val.match(/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/g) || []).length;
+
+    if (val.length === 0) {
+        spanForca.textContent = '';
+    } else if (letras >= 6 && numeros >= 2 && simbolos >= 1) {
+        spanForca.textContent = 'Senha forte';
+        spanForca.style.color = '#6D3B07';
+    } else {
+        spanForca.textContent = 'Faltam: ' + Math.max(0, 6 - letras) + ' letras, ' + Math.max(0, 2 - numeros) + ' numeros, ' + Math.max(0, 1 - simbolos) + ' simbolos';
+        spanForca.style.color = '#8b2b1f';
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block titulo %}{{ mural.nome_noivos }} | Mariana da Costa{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/mural.css') }}">{% endblock %}
+
+{% block conteudo %}
+<div class="galeria-page">
+    <header class="galeria-header animate-fade-up">
+        <div class="badge">Galeria Privativa</div>
+        <h1 class="nome-mural">
+            {% if mural.tipo == 'casamento' and '&' in mural.nome_noivos %}
+                {% set partes = mural.nome_noivos.split('&', 1) %}
+                {{ partes[0].strip() }}<span class="amp">&amp;</span>{{ partes[1].strip() }}
+            {% else %}
+                {{ mural.nome_noivos }}
+            {% endif %}
+        </h1>
+        {% if mural.data_evento or mural.mensagem %}
+        <p class="subtle">
+            {% if mural.data_evento %}{{ mural.data_evento.strftime('%d de %B de %Y') }}{% endif %}
+            {% if mural.mensagem %}<em>&nbsp;&middot;&nbsp;</em> {{ mural.mensagem }}{% endif %}
+        </p>
+        {% endif %}
+        <div class="linha"></div>
+        <div class="download-wrapper animate-fade-in delay-200">
+            <a href="{{ url_for('mural.download', token=mural.token) }}" class="btn-download" download>
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Baixar todas as fotos
+            </a>
+        </div>
+    </header>
+
+    <div class="grid-container">
+        {% set fotos_para_mostrar = fotos if fotos else (mural.fotos | selectattr('tipo', 'equalto', 'todas') | list)[:mural.grid_tamanho] %}
+        {% if fotos_para_mostrar %}
+        <div class="grid-fotos">
+            {% for foto in fotos_para_mostrar %}
+            <div class="grid-item animate-fade-in" style="animation-delay:{{ loop.index * 50 }}ms;">
+                <img src="{{ url_for('uploads', caminho=foto.arquivo_thumb) }}" alt="Foto {{ loop.index }}" loading="lazy">
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="subtle" style="text-align:center;padding:40px 20px;">
+            As fotos deste mural já foram removidas do nosso sistema. Fale com a Mariana da Costa se precisar reenviar o link do seu arquivo.
+        </p>
+        {% endif %}
+    </div>
+
+    <footer class="mural-footer">
+        <div class="linha"></div>
+        <p>Mariana da Costa</p>
+    </footer>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mariana da Costa | Mural de Fotos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=Playfair+Display:ital,wght@1,400;1,500;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FAF7F2;
+            --mocha-med: #9D7651;
+            --mocha-dark: #6D3B07;
+            --mocha-ink: #2D2620;
+            --font-display: 'Cinzel', serif;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'DM Sans', sans-serif;
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: var(--mocha-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+        @keyframes fade-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-up { animation: fade-up 0.8s var(--ease-out) both; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-400 { animation-delay: 400ms; }
+
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+            padding: 24px 40px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(250,247,242,0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(157,118,81,0.1);
+        }
+        nav .logo { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mocha-dark); }
+        nav .nav-link { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mocha-med); text-decoration: none; padding: 8px 18px; border: 1px solid rgba(157,118,81,0.25); transition: all 0.3s; }
+        nav .nav-link:hover { background: var(--mocha-med); color: var(--bg); }
+
+        .hero {
+            min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center;
+            padding: 120px 40px 80px;
+            max-width: 700px;
+            margin: 0 auto;
+            gap: 32px;
+        }
+        .hero h1 { font-family: var(--font-display); font-size: clamp(40px, 7vw, 72px); letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.05; color: var(--mocha-dark); font-weight: 500; }
+        .hero h1 .indent { display: block; padding-left: 40px; }
+        .hero p { font-family: var(--font-serif); font-style: italic; font-size: 18px; color: var(--mocha-med); max-width: 400px; line-height: 1.5; }
+        .hero-line { margin-top: 8px; }
+        .hero-line .line { width: 1px; height: 60px; background: rgba(109,59,7,0.2); margin: 0 auto 16px; }
+        .hero-line span { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(109,59,7,0.4); }
+
+        .btn-area { display: inline-block; margin-top: 16px; padding: 14px 36px; background: var(--mocha-dark); color: var(--bg); font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; text-decoration: none; transition: background 0.3s; }
+        .btn-area:hover { background: var(--mocha-ink); }
+
+        footer { text-align: center; padding: 60px 40px; border-top: 1px solid rgba(157,118,81,0.1); }
+        footer .line { width: 30px; height: 1px; background: var(--mocha-med); margin: 0 auto 14px; opacity: 0.3; }
+        footer p { font-size: 11px; letter-spacing: 0.15em; color: var(--mocha-med); }
+
+        @media (max-width: 768px) {
+            nav { padding: 16px 20px; }
+            .hero { padding: 100px 24px 60px; }
+            .hero h1 .indent { padding-left: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">Mariana da Costa</div>
+        <a href="/login" class="nav-link">Area da Fotografa</a>
+    </nav>
+
+    <section class="hero">
+        <div class="animate-fade-up">
+            <h1>Mariana<span class="indent">da Costa</span></h1>
+            <p>Murais de fotos exclusivos para cada momento da sua historia.</p>
+        </div>
+        <div class="hero-line animate-fade-up delay-200">
+            <div class="line"></div>
+            <span>Fotografia</span>
+        </div>
+        <a href="/login" class="btn-area animate-fade-up delay-400">Area da Fotografa</a>
+    </section>
+
+    <footer>
+        <div class="line"></div>
+        <p>Mariana da Costa</p>
+    </footer>
+</body>
+</html>

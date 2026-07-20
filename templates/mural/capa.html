@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Mural | Mariana da Costa{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/mural.css') }}">{% endblock %}
+
+{% block conteudo %}
+<div class="senha-page">
+    <div class="senha-card animate-fade-up">
+        <div class="label">Em breve</div>
+        <h1 style="font-family:var(--font-display);font-size:24px;letter-spacing:0.1em;text-transform:uppercase;color:var(--mocha-dark);font-weight:500;">Em breve</h1>
+        <p style="margin-top:12px;font-size:14px;color:var(--mocha-med);">Este mural ainda nao foi publicado. Volte em breve!</p>
+    </div>
+</div>
+{% endblock %}

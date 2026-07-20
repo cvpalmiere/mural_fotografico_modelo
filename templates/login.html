@@ -1,0 +1,33 @@
+﻿{% extends "base.html" %}
+{% block titulo %}Login | Mariana da Costa{% endblock %}
+
+{% block conteudo %}
+<div class="login-page">
+    <div class="login-container">
+        <div class="login-card animate-fade-up">
+            <h1>
+                Mariana
+                <span class="indent">da Costa</span>
+            </h1>
+            <p class="login-subtitle">Mural de Fotos</p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="flash-erro">{{ messages[0] }}</div>
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" class="login-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" placeholder="Digite sua senha" autofocus required>
+                </div>
+                <button type="submit" class="btn-primario">Entrar</button>
+            </form>
+
+            <a href="/" class="voltar-link">&larr; Voltar ao inicio</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
