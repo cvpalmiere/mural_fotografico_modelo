@@ -26,7 +26,7 @@ from models import db
 from models.foto import Foto
 from models.mural import Mural
 
-DIAS_RETENCAO = int(os.getenv("DIAS_RETENCAO", 15))
+DIAS_RETENCAO = int(os.getenv("DIAS_RETENCAO", 30))
 
 
 def main():
