@@ -14,11 +14,11 @@ class Config:
             "  python -c \"import secrets; print(secrets.token_hex(32))\""
         )
 
-    SENHA_MARI = os.getenv("SENHA_MARI")
-    if not SENHA_MARI:
-        raise RuntimeError("SENHA_MARI não definida no .env.")
+    SENHA_ADMIN = os.getenv("SENHA_ADMIN")
+    if not SENHA_ADMIN:
+        raise RuntimeError("SENHA_ADMIN não definida no .env.")
 
-    SQLALCHEMY_DATABASE_URI = "sqlite:///" + os.path.join(BASE_DIR, "mural_mari.db")
+    SQLALCHEMY_DATABASE_URI = "sqlite:///" + os.path.join(BASE_DIR, "mural.db")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     UPLOAD_FOLDER = os.path.join(BASE_DIR, "uploads")
@@ -45,3 +45,4 @@ class Config:
     SESSION_COOKIE_SAMESITE = "Lax"
     SESSION_COOKIE_HTTPONLY = True
     PERMANENT_SESSION_LIFETIME = 28800
+

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block titulo %}{{ mural.nome_noivos }} | Mariana da Costa{% endblock %}
+{% block titulo %}{{ mural.nome_noivos }} | Mural Fotografico{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/mural.css') }}">{% endblock %}
 
 {% block conteudo %}
@@ -41,14 +41,14 @@
         </div>
         {% else %}
         <p class="subtle" style="text-align:center;padding:40px 20px;">
-            As fotos deste mural já foram removidas do nosso sistema. Fale com a Mariana da Costa se precisar reenviar o link do seu arquivo.
+            As fotos deste mural já foram removidas do nosso sistema. Fale com a Mural Fotografico se precisar reenviar o link do seu arquivo.
         </p>
         {% endif %}
     </div>
 
     <footer class="mural-footer">
         <div class="linha"></div>
-        <p>Mariana da Costa</p>
+        <p>Mural Fotografico</p>
     </footer>
 </div>
 {% endblock %}

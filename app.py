@@ -73,8 +73,8 @@ def criar_app():
 
         if not Fotografa.query.first():
             fotografa = Fotografa(
-                nome="Mari",
-                senha_hash=generate_password_hash(Config.SENHA_MARI),
+                nome="Fotografa",
+                senha_hash=generate_password_hash(Config.SENHA_ADMIN),
             )
             db.session.add(fotografa)
             db.session.commit()
@@ -89,3 +89,4 @@ app = criar_app()
 
 if __name__ == "__main__":
     app.run(debug=app.config["DEBUG"], threaded=True)
+

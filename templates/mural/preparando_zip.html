@@ -24,7 +24,7 @@ function verificarStatus() {
                 window.location.href = "/m/" + token + "/download/arquivo";
             } else if (d.status === "erro") {
                 document.getElementById("mensagem-status").textContent =
-                    "Não conseguimos preparar o download. Fale com a Mariana da Costa.";
+                    "Não conseguimos preparar o download. Fale com a Mural Fotografico.";
             } else {
                 setTimeout(verificarStatus, 4000);
             }
@@ -35,3 +35,4 @@ function verificarStatus() {
 verificarStatus();
 </script>
 {% endblock %}
+

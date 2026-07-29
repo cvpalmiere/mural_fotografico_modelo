@@ -10,7 +10,7 @@ class Fotografa(UserMixin, db.Model):
     __tablename__ = "fotografa"
 
     id = db.Column(db.Integer, primary_key=True)
-    nome = db.Column(db.String(100), nullable=False, default="Mari")
+    nome = db.Column(db.String(100), nullable=False, default="Fotografa")
     senha_hash = db.Column(db.String(255), nullable=False)
     criado_em = db.Column(db.DateTime, server_default=db.func.now())
 

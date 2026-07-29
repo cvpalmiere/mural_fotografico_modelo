@@ -141,7 +141,7 @@ def excluir_mural(token):
 @login_required
 def upload_fotos(token):
     """Upload curado (fotos do grid): gera thumbnail, remove EXIF,
-    aparece no editor pra Mari escolher/posicionar. Pensado pra dezenas
+    aparece no editor para escolher/posicionar. Pensado para dezenas
     de fotos, não milhares - pra isso existe /fotos/upload-evento."""
     mural = Mural.query.filter_by(token=token, fotografa_id=current_user.id).first_or_404()
 

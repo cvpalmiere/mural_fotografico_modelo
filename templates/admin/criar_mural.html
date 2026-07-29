@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block titulo %}Novo Mural | Mariana da Costa{% endblock %}
+{% block titulo %}Novo Mural | Mural Fotografico{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">{% endblock %}
 
 {% block conteudo %}
 <nav class="admin-nav">
-    <div class="logo">Mariana da Costa</div>
+    <div class="logo">Mural Fotografico</div>
     <a href="{{ url_for('auth.logout') }}" class="btn-sair">Sair</a>
 </nav>
 
@@ -98,3 +98,4 @@ inputSenha.addEventListener('input', function() {
 });
 </script>
 {% endblock %}
+

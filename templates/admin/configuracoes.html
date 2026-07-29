@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block titulo %}Editar Mural | Mariana da Costa{% endblock %}
+{% block titulo %}Editar Mural | Mural Fotografico{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
 <link rel="stylesheet" href="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.css">
@@ -41,7 +41,7 @@
 
 {% block conteudo %}
 <nav class="admin-nav">
-    <div class="logo">Mariana da Costa</div>
+    <div class="logo">Mural Fotografico</div>
     <a href="{{ url_for('admin.dashboard') }}" class="btn-voltar">&larr; Voltar</a>
 </nav>
 
@@ -315,10 +315,11 @@ async function uploadPastaEvento(input) {
 
 function copiarMensagem() {
     const link = window.location.origin + '/m/{{ mural.token }}';
-    const msg = 'Ola! Suas fotos estao prontas.\n\nAcesse: ' + link + '\n\nA senha foi enviada por WhatsApp.\n\nCom carinho, Mariana da Costa';
+    const msg = 'Ola! Suas fotos estao prontas.\n\nAcesse: ' + link + '\n\nA senha foi enviada por WhatsApp.\n\nCom carinho, Mural Fotografico';
     navigator.clipboard.writeText(msg).then(() => alert('Mensagem copiada! Cole no WhatsApp do casal.'));
 }
 
 criarGrid();
 </script>
 {% endblock %}
+

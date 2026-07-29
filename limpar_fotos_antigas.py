@@ -1,6 +1,6 @@
 r"""
 Apaga fotos de murais mais antigos que N dias (padrao 15), pra nao
-lotar o disco - a Mari faz 3 casamentos/mes com ~5000 fotos cada, entao
+lotar o disco, entao
 isso PRECISA rodar sozinho, nao da pra confiar em lembrar manualmente.
 
 O que faz:
@@ -14,7 +14,7 @@ Roda manualmente:
     python limpar_fotos_antigas.py
 
 Ou agendado (Windows, uma vez, como administrador):
-    schtasks /create /tn "Limpeza Mural Mari" /tr "C:\caminho\venv\Scripts\python.exe C:\caminho\Mural_Mari\limpar_fotos_antigas.py" /sc daily /st 04:00
+    schtasks /create /tn "Limpeza Mural Fotografico" /tr "C:\caminho\venv\Scripts\python.exe C:\caminho\Mural_Fotografico\limpar_fotos_antigas.py" /sc daily /st 04:00
 """
 import os
 import shutil
@@ -66,3 +66,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+

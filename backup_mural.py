@@ -1,11 +1,11 @@
 r"""
-Backup do banco (mural_mari.db) e dos arquivos (uploads/, zips/).
+Backup do banco (Mural_Fotografico.db) e dos arquivos (uploads/, zips/).
 
 Roda manualmente:
     python backup_mural.py
 
 Ou agendado (Windows, uma vez, no PowerShell como administrador):
-    schtasks /create /tn "Backup Mural Mari" /tr "C:\caminho\para\venv\Scripts\python.exe C:\caminho\para\Mural_Mari\backup_mural.py" /sc daily /st 03:00
+    schtasks /create /tn "Backup Mural Fotografico" /tr "C:\caminho\para\venv\Scripts\python.exe C:\caminho\para\Mural_Fotografico\backup_mural.py" /sc daily /st 03:00
 
 Guarda os ultimos 10 backups em backups/ e apaga os mais antigos
 automaticamente, pra nao acumular disco pra sempre.
@@ -24,8 +24,8 @@ MANTER_ULTIMOS = 10
 def backup_banco(destino: Path):
     """Usa a API de backup do proprio sqlite3 (mais seguro que copiar o
     arquivo .db direto - evita pegar o banco no meio de uma escrita)."""
-    origem = sqlite3.connect(BASE_DIR / "mural_mari.db")
-    copia = sqlite3.connect(destino / "mural_mari.db")
+    origem = sqlite3.connect(BASE_DIR / "Mural_Fotografico.db")
+    copia = sqlite3.connect(destino / "Mural_Fotografico.db")
     with copia:
         origem.backup(copia)
     origem.close()
@@ -41,7 +41,7 @@ def backup_arquivos(destino: Path):
 
 def backup_one_drive(destino: Path):
     """Copia o backup para a pasta do OneDrive, se existir."""
-    one_drive = Path.home() / "OneDrive" / "Backups" / "Mural_Mari"
+    one_drive = Path.home() / "OneDrive" / "Backups" / "Mural_Fotografico"
     if one_drive.exists():
         try:
             nome = destino.name
@@ -60,8 +60,8 @@ def limpar_backups_antigos():
 
 
 def main():
-    if not (BASE_DIR / "mural_mari.db").exists():
-        print("mural_mari.db nao encontrado - nada pra fazer backup.")
+    if not (BASE_DIR / "Mural_Fotografico.db").exists():
+        print("Mural_Fotografico.db nao encontrado - nada pra fazer backup.")
         return
 
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
@@ -78,3 +78,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

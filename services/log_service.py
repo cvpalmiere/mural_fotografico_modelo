@@ -4,7 +4,7 @@ import uuid
 from datetime import datetime, timezone
 from flask import has_request_context, request
 
-logger = logging.getLogger("mural_mari")
+logger = logging.getLogger("mural_fotografico")
 logger.setLevel(logging.INFO)
 
 if not logger.handlers:
